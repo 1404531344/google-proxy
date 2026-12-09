@@ -1,0 +1,19 @@
+# 运行产物 / 节点数据 / 日志，都不要提交
+nodes_all.json
+pool_all.json
+pool_probe.json
+proxy_run.json
+proxy_probe.json
+sb_run.json
+sb_err.txt
+proxy.log
+go_launch.log
+diag*
+paw.txt
+rip.txt
+hk.json
+*.png
+*.jpg
+dy*.html
+clean-*.txt
+.cleanup/
