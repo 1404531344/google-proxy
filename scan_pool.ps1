@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'Continue'
+﻿$ErrorActionPreference = 'Continue'
 $DIR = Split-Path -Parent $MyInvocation.MyCommand.Definition
 if ($PSVersionTable.PSVersion.Major -lt 7) { Write-Host '批量测速需要 PowerShell 7；请改用界面里的「刷新」按钮'; exit 1 }
 . (Join-Path $DIR 'lib\Common.ps1')

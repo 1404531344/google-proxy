@@ -1,4 +1,4 @@
-$ErrorActionPreference = 'SilentlyContinue'
+﻿$ErrorActionPreference = 'SilentlyContinue'
 $DIR = Split-Path -Parent $MyInvocation.MyCommand.Definition
 $LOG = Join-Path $DIR 'proxy.log'
 function Log($m) {

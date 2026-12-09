@@ -1,4 +1,4 @@
-# 公共函数：找 sing-box、找本目录
+﻿# 公共函数：找 sing-box、找本目录
 # 被 ProxyUI.ps1 / proxy-start.ps1 / proxy-stop.ps1 / scan_pool.ps1 / setup.ps1 引用
 
 function Find-SingBox {

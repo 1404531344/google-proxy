@@ -1,4 +1,4 @@
-param([string]$DIR = (Split-Path -Parent $MyInvocation.MyCommand.Definition))
+﻿param([string]$DIR = (Split-Path -Parent $MyInvocation.MyCommand.Definition))
 $ErrorActionPreference = 'SilentlyContinue'
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing

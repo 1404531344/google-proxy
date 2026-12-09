@@ -1,4 +1,4 @@
-param(
+﻿param(
   [string]$Type,
   [string]$Server,
   [int]$Port,

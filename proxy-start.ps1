@@ -1,4 +1,4 @@
-param([switch]$NoSysProxy, [string]$Match = '')
+﻿param([switch]$NoSysProxy, [string]$Match = '')
 $ErrorActionPreference = 'SilentlyContinue'
 $DIR = Split-Path -Parent $MyInvocation.MyCommand.Definition
 . (Join-Path $DIR 'lib\Common.ps1')

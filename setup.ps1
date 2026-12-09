@@ -1,4 +1,4 @@
-param([switch]$SkipTest)
+﻿param([switch]$SkipTest)
 
 # 一次性初始化：检查 sing-box、把 links.txt 里的分享链接转成 nodes_all.json
 # 用法：powershell -ExecutionPolicy Bypass -File setup.ps1

@@ -20,3 +20,4 @@ clean-*.txt
 sing-box.exe
 *.exe
 links.txt
+build/

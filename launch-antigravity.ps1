@@ -1,4 +1,4 @@
-param([string]$NodeMatch = '')
+﻿param([string]$NodeMatch = '')
 $ErrorActionPreference = 'SilentlyContinue'
 $DIR = Split-Path -Parent $MyInvocation.MyCommand.Definition
 $EXE = "$env:LOCALAPPDATA\Programs\Antigravity\Antigravity.exe"

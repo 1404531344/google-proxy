@@ -1,4 +1,4 @@
-# 把分享链接（vless / ss / anytls / trojan / hysteria2）解析成 sing-box outbound
+﻿# 把分享链接（vless / ss / anytls / trojan / hysteria2）解析成 sing-box outbound
 # 对应原来的 gen_nodes.py，但不再依赖 Python
 
 function _B64Decode([string]$s) {

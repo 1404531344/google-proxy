@@ -1,4 +1,4 @@
-param([string]$NodeMatch = '台湾')
+﻿param([string]$NodeMatch = '台湾')
 $ErrorActionPreference = 'SilentlyContinue'
 $DIR = Split-Path -Parent $MyInvocation.MyCommand.Definition
 & (Join-Path $DIR 'proxy-start.ps1') -Match $NodeMatch *> (Join-Path $DIR 'go_launch.log')
