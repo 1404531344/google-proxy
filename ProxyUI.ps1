@@ -1,10 +1,15 @@
-param([string]$DIR = 'D:\Tools\anti')
+param([string]$DIR = (Split-Path -Parent $MyInvocation.MyCommand.Definition))
 $ErrorActionPreference = 'SilentlyContinue'
 Add-Type -AssemblyName System.Windows.Forms
 Add-Type -AssemblyName System.Drawing
 [System.Windows.Forms.Application]::EnableVisualStyles()
 
-$SB    = "D:\WorkBuddy\2026-11-27-00-26-25\v2rayN-windows-64\v2rayN-windows-64\bin\sing_box\sing-box.exe"
+# 公共函数：找 sing-box、读写节点表
+. (Join-Path $DIR 'lib\Common.ps1')
+. (Join-Path $DIR 'lib\Links.ps1')
+
+$SB    = Find-SingBox $DIR
+if (-not $SB) { $SB = 'sing-box.exe' }   # 退回 PATH，启动时会明确报错
 $CFG   = Join-Path $DIR 'proxy_run.json'
 $PORT  = 10808
 $REGP  = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Internet Settings'
@@ -25,7 +30,19 @@ try {
   Set-ItemProperty $REGP -Name ProxyEnable -Value 0 -Type DWord -ErrorAction SilentlyContinue
 } catch { }
 
-$allNodes = Get-Content (Join-Path $DIR 'nodes_all.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+# 节点表：没有就先用 links.txt 自动生成一份
+$nodesPath = Join-Path $DIR 'nodes_all.json'
+if (-not (Test-Path -LiteralPath $nodesPath)) {
+  $linksPath = Join-Path $DIR 'links.txt'
+  if (Test-Path -LiteralPath $linksPath) {
+    $gen = ConvertFrom-ShareLinks -Lines (Get-Content -LiteralPath $linksPath -Encoding UTF8)
+    if ($gen.Count -gt 0) { Write-Nodes -Dir $DIR -Nodes $gen }
+  }
+}
+$allNodes = @(Read-Nodes $DIR)
+if ($allNodes.Count -eq 0) {
+  [void][System.Windows.Forms.MessageBox]::Show("没找到节点。`r`n`r`n把分享链接一行一条粘到：`r`n$DIR\links.txt`r`n`r`n然后运行一次 setup.ps1，再重新打开本程序。", '谷歌代理')
+}
 $rank = { param($l)
   if ($l -match '香港') { 0 } elseif ($l -match '台湾') { 1 } elseif ($l -match '日本') { 2 }
   elseif ($l -match '新加坡|韩国') { 3 } else { 4 } }
@@ -81,12 +98,23 @@ function Measure-Latency {
   }
   $tags = @()
   for ($i = 0; $i -lt $allNodes.Count; $i++) { $tags += "n$i" }
-  $delays = $tags | ForEach-Object -Parallel {
-    try {
-      $r = Invoke-RestMethod -Uri "http://127.0.0.1:19090/proxies/$_/delay?timeout=2500&url=http%3A%2F%2Fwww.gstatic.com%2Fgenerate_204" -TimeoutSec 6
-      if ($r.delay -ne $null) { [int]$r.delay } else { -1 }
-    } catch { -1 }
-  } -ThrottleLimit 12
+  if ($PSVersionTable.PSVersion.Major -ge 7) {
+    $delays = $tags | ForEach-Object -Parallel {
+      try {
+        $r = Invoke-RestMethod -Uri "http://127.0.0.1:19090/proxies/$_/delay?timeout=2500&url=http%3A%2F%2Fwww.gstatic.com%2Fgenerate_204" -TimeoutSec 6
+        if ($r.delay -ne $null) { [int]$r.delay } else { -1 }
+      } catch { -1 }
+    } -ThrottleLimit 12
+  } else {
+    # PowerShell 5.1 没有 -Parallel，退回串行（慢一点但能跑）
+    $delays = @()
+    foreach ($t in $tags) {
+      try {
+        $r = Invoke-RestMethod -Uri "http://127.0.0.1:19090/proxies/$t/delay?timeout=2500&url=http%3A%2F%2Fwww.gstatic.com%2Fgenerate_204" -TimeoutSec 6
+        if ($r.delay -ne $null) { $delays += [int]$r.delay } else { $delays += -1 }
+      } catch { $delays += -1 }
+    }
+  }
   for ($i = 0; $i -lt $allNodes.Count; $i++) {
     $allNodes[$i].lat = if ($delays[$i] -ne $null) { [int]$delays[$i] } else { -1 }
   }

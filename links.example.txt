@@ -1,0 +1,10 @@
+# 一行一条分享链接，支持 vless / ss / anytls / trojan / hysteria2
+# 以 # 开头的行是注释，会被跳过
+#
+# 例子（把下面几行的注释去掉并换成你自己的）：
+# vless://uuid@1.2.3.4:443?security=reality&pbk=公钥&sni=域名&sid=xxxx&type=tcp#香港1
+# vless://uuid@5.6.7.8:443?security=tls&sni=域名&type=ws&path=/ws#日本1
+# ss://YWVzLTI1Ni1nY206cGFzc3dvcmQ=@9.9.9.9:8388#台湾1
+# anytls://密码@1.1.1.1:443?sni=域名#新加坡1
+#
+# 粘完保存，然后运行 setup.ps1 生成 nodes_all.json，最后双击 Start.vbs

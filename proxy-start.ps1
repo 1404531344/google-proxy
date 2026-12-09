@@ -1,7 +1,9 @@
 param([switch]$NoSysProxy, [string]$Match = '')
 $ErrorActionPreference = 'SilentlyContinue'
 $DIR = Split-Path -Parent $MyInvocation.MyCommand.Definition
-$SB  = "D:\WorkBuddy\2026-11-27-00-26-25\v2rayN-windows-64\v2rayN-windows-64\bin\sing_box\sing-box.exe"
+. (Join-Path $DIR 'lib\Common.ps1')
+$SB  = Find-SingBox $DIR
+if (-not $SB) { Log "ERR sing-box 未找到：把 sing-box.exe 放到 $DIR 或设环境变量 SINGBOX_PATH"; exit 1 }
 $LOG = Join-Path $DIR 'proxy.log'
 $CFG = Join-Path $DIR 'proxy_run.json'
 $PORT = 10808

@@ -1,6 +1,9 @@
 $ErrorActionPreference = 'Continue'
-$DIR = 'D:\Tools\anti'
-$SB  = 'D:\WorkBuddy\2026-11-27-00-26-25\v2rayN-windows-64\v2rayN-windows-64\bin\sing_box\sing-box.exe'
+$DIR = Split-Path -Parent $MyInvocation.MyCommand.Definition
+if ($PSVersionTable.PSVersion.Major -lt 7) { Write-Host '批量测速需要 PowerShell 7；请改用界面里的「刷新」按钮'; exit 1 }
+. (Join-Path $DIR 'lib\Common.ps1')
+$SB  = Find-SingBox $DIR
+if (-not $SB) { Write-Host "找不到 sing-box.exe，放到 $DIR 或设置 SINGBOX_PATH"; exit 1 }
 $pool = Get-Content "$DIR\pool_all.json" -Raw -Encoding UTF8 | ConvertFrom-Json
 
 # 去重 + 打 utls 补丁

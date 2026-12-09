@@ -14,8 +14,10 @@ param(
   [int]$LocalPort = 20808
 )
 $ErrorActionPreference = "Continue"
-$dir = "D:\Tools\anti"
-$sbPath = "D:\WorkBuddy\2026-11-27-00-26-25\v2rayN-windows-64\v2rayN-windows-64\bin\sing_box\sing-box.exe"
+$dir = Split-Path -Parent $MyInvocation.MyCommand.Definition
+. (Join-Path $dir 'lib\Common.ps1')
+$sbPath = Find-SingBox $dir
+if (-not $sbPath) { Write-Host "找不到 sing-box.exe，放到 $dir 或设置 SINGBOX_PATH"; exit 1 }
 
 $tls = @{ enabled = $true }
 if ($Sni) { $tls.server_name = $Sni }
